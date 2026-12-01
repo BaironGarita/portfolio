@@ -12,6 +12,8 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
     title: entry.data.title,
     summary: entry.data.description,
     tags: entry.data.stack,
+    role: entry.data.role,
+    cover: entry.data.cover ?? null,
     demo: entry.data.url ?? null,
     repo: entry.data.repo ?? null,
     accent: entry.data.accent,
@@ -25,9 +27,9 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
       id="proyectos-heading"
       index="02"
       eyebrow="Portafolio"
-      title="Proyectos que"
-      accent="salen a producción"
-      description="Una selección de trabajos con foco en claridad visual, accesibilidad y rendimiento. Cada uno incluye su caso de estudio completo."
+      title="Proyectos"
+      accent="seleccionados"
+      description="Explora el alcance, las tecnologías y los detalles disponibles de cada proyecto."
     />
 
     <div class="space-y-5 sm:space-y-6">
@@ -46,28 +48,40 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
                   class:list={[
                     "relative min-h-[220px] overflow-hidden border-white/10 sm:min-h-[260px]",
                     flipped
-                      ? "order-1 border-b lg:order-2 lg:border-b-0 lg:border-l"
-                      : "order-1 border-b lg:border-b-0 lg:border-r",
+                      ? "order-0 border-b lg:order-2 lg:border-b-0 lg:border-l"
+                      : "order-0 border-b lg:border-b-0 lg:border-r",
                   ]}
                   aria-hidden="true"
                 >
-                  <div
-                    class={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-[0.22]`}
-                  />
-                  <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:34px_34px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,black,transparent)]" />
-                  <div class="absolute -top-10 -right-6 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
+                  {project.cover ? (
+                    <img
+                      src={`${base}${project.cover.replace(/^\/+/, "")}`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      class="absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : (
+                    <>
+                      <div
+                        class={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-[0.22]`}
+                      />
+                      <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:34px_34px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,black,transparent)]" />
+                      <div class="absolute -top-10 -right-6 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
 
-                  <span class="cover-initial absolute inset-0 flex items-center justify-center font-serif text-[7rem] leading-none select-none sm:text-[9rem]">
-                    {project.title.charAt(0)}
-                  </span>
+                      <span class="cover-initial absolute inset-0 flex items-center justify-center font-serif text-[7rem] leading-none select-none sm:text-[9rem]">
+                        {project.title.charAt(0)}
+                      </span>
 
-                  <span class="absolute top-4 left-5 font-mono text-[11px] tracking-[0.3em] text-white/55">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                      <span class="absolute top-4 left-5 font-mono text-[11px] tracking-[0.3em] text-white/55">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                  <span class="absolute right-5 bottom-4 font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase">
-                    caso de estudio
-                  </span>
+                      <span class="absolute right-5 bottom-4 font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase">
+                        proyecto {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 {/* Contenido */}
@@ -87,9 +101,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
                     ) : (
                       <span class="chip chip-muted">Código abierto</span>
                     )}
-                    {project.tags.slice(0, 1).map((tag) => (
-                      <span class="chip">{tag}</span>
-                    ))}
+                    {project.role && <span class="chip">{project.role}</span>}
                   </div>
 
                   <h3 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
@@ -117,7 +129,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 
                   <div class="mt-6 flex flex-wrap items-center gap-3 sm:mt-auto sm:pt-7">
                     <span class="inline-flex items-center gap-1.5 text-sm font-medium text-sky transition-colors group-hover:text-white">
-                      Ver el caso de estudio
+                      Ver detalles del proyecto
                       <Icon name="arrowRight" class="icon-nudge h-4 w-4" />
                     </span>
 

@@ -5,24 +5,21 @@ import Icon from "./Icon.astro";
 const experience = [
   {
     role: "Desarrollador Web Freelance",
-    company: "Independiente",
     period: "2023 — Presente",
     description:
       "Sitios y aplicaciones para clientes locales, con foco en rendimiento, accesibilidad y diseño moderno.",
   },
   {
     role: "Desarrollador Full-Stack",
-    company: "Proyectos académicos",
     period: "2022 — 2023",
     description:
-      "Aplicaciones web completas con ASP.NET Core, React y PHP, aplicando buenas prácticas de desarrollo.",
+      "En proyectos académicos desarrollé aplicaciones web con ASP.NET Core, React y PHP, aplicando buenas prácticas de desarrollo.",
   },
 ];
 
 const education = [
   {
     degree: "Ingeniería en Sistemas",
-    school: "Universidad",
     period: "En curso",
     description:
       "Formación en desarrollo de software, bases de datos, redes y gestión de proyectos.",
@@ -174,7 +171,6 @@ const now = [
                     {item.period}
                   </span>
                 </div>
-                <p class="text-sm text-sky">{item.company}</p>
                 <p class="mt-1.5 text-sm leading-6 text-slate-300">
                   {item.description}
                 </p>
@@ -199,7 +195,7 @@ const now = [
           <h3
             class="font-mono text-[11px] tracking-[0.22em] text-sky uppercase"
           >
-            Educación
+            Formación
           </h3>
         </div>
 
@@ -212,7 +208,6 @@ const now = [
                   {item.period}
                 </span>
               </div>
-              <p class="text-sm text-sky">{item.school}</p>
               <p class="mt-1.5 text-sm leading-6 text-slate-300">
                 {item.description}
               </p>

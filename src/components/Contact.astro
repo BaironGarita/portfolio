@@ -128,8 +128,14 @@ const channels = [
           Envíame un mensaje
         </h3>
         <p class="mb-5 text-sm text-slate-400 sm:mb-6">
-          Completa el formulario y se abrirá tu cliente de correo con el mensaje
-          listo.
+          Completa el formulario para preparar el mensaje en tu cliente de
+          correo, o escríbeme directamente a
+          <a
+            href={`mailto:${SITE.email}`}
+            class="font-medium text-sky underline underline-offset-2 hover:text-white"
+          >
+            {SITE.email}
+          </a>.
         </p>
 
         <form
