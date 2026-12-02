@@ -13,6 +13,7 @@ const posts = allPosts.sort(
 
 const formattedDate = (date: Date) =>
   date.toLocaleDateString("es-CR", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",

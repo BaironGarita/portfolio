@@ -13,7 +13,7 @@ Sitio estático generado con [Astro](https://astro.build), desplegado en **GitHu
 | Estilos        | Tailwind CSS v4                                |
 | Contenido      | Content Collections con MDX (proyectos y blog) |
 | Tipografía     | Inter, subset `latin` self-hosted              |
-| Interactividad | JS propio mínimo (sin librerías de animación)  |
+| Interactividad | JS propio mínimo                               |
 
 ## Comandos
 

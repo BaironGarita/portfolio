@@ -5,7 +5,9 @@ import Icon from "./Icon.astro";
 
 const base = import.meta.env.BASE_URL;
 
-const projects = (await getCollection("projects", ({ data }) => !data.draft))
+const projects = (
+  await getCollection("projects", ({ data }) => !data.draft && data.featured)
+)
   .sort((a, b) => a.data.order - b.data.order)
   .map((entry) => ({
     id: entry.id,
@@ -29,7 +31,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
       eyebrow="Portafolio"
       title="Proyectos"
       accent="seleccionados"
-      description="Explora el alcance, las tecnologías y los detalles disponibles de cada proyecto."
+      description="Casos seleccionados que muestran cómo convierto necesidades reales en productos claros, accesibles y mantenibles."
     />
 
     <div class="space-y-5 sm:space-y-6">
@@ -139,7 +141,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
                           href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="relative z-20 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-slate-400 uppercase transition-colors hover:text-sky"
+                          class="relative z-20 inline-flex items-center gap-1.5 font-mono text-xs tracking-wider text-slate-300 uppercase transition-colors hover:text-sky"
                         >
                           Sitio
                           <Icon name="external" class="h-3.5 w-3.5" />
@@ -154,7 +156,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
                           href={project.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="relative z-20 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-slate-400 uppercase transition-colors hover:text-sky"
+                          class="relative z-20 inline-flex items-center gap-1.5 font-mono text-xs tracking-wider text-slate-300 uppercase transition-colors hover:text-sky"
                         >
                           <Icon name="github" class="h-3.5 w-3.5" />
                           Código

@@ -21,6 +21,7 @@ const { Content } = await render(post);
 
 const formattedDate = (date: Date) =>
   date.toLocaleDateString("es-CR", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
