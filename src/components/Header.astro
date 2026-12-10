@@ -59,6 +59,13 @@ import Icon from "./Icon.astro";
 
       <div class="flex items-center gap-2 sm:gap-3">
         <a
+          href={`${import.meta.env.BASE_URL}en/`}
+          lang="en"
+          hreflang="en"
+          class="btn btn-ghost px-2.5 text-xs"
+          aria-label="View this site in English"
+        >EN</a>
+        <a
           href={`${import.meta.env.BASE_URL}#contacto`}
           class="btn btn-primary hidden lg:inline-flex">Contactar</a
         >

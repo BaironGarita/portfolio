@@ -11,6 +11,7 @@
     "dev:fg": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "test:i18n": "node scripts/check-i18n.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

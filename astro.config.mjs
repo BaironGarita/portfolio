@@ -13,6 +13,13 @@ export default defineConfig({
   site,
   base,
   trailingSlash: "always",
+  i18n: {
+    locales: ["es", "en"],
+    defaultLocale: "es",
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
     mdx(),
     sitemap({
